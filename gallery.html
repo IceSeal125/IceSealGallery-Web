@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | IceSeal</title>
+  <meta name="description" content="Explore IceSeal Gallery screenshots and edits across ETS, ATS, and other games.">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="icon" href="https://i.imgur.com/qTN05WT.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="https://i.imgur.com/qTN05WT.png" alt="IceSeal Logo">
+        <div>IceSeal <span>| Gallery</span></div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+      </ul>
+
+      <a href="https://www.instagram.com/icesealgallery/" target="_blank" class="nav-cta">
+        <i class="fab fa-instagram"></i> Contact
+      </a>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Full Gallery</h2>
+          <p>All captured and edited shots across ETS 2 & ATS, Other Games and IRL.</p>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="ets">ETS 2</button>
+          <button class="filter-btn" data-filter="ats">ATS</button>
+          <button class="filter-btn" data-filter="other">Other Games</button>
+          <button class="filter-btn" data-filter="irl">IRL</button>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- İlk 6 görsel: hemen yüklenir -->
+        <div class="gallery-card" data-category="ets"><img src="images/ets-01.jpeg" loading="eager" decoding="async" alt="ETS Shot"><div class="gallery-overlay"><span class="gallery-tag">ETS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="ats"><img src="images/ats-01.jpeg" loading="eager" decoding="async" alt="ATS Shot"><div class="gallery-overlay"><span class="gallery-tag">ATS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="ets"><img src="images/ets-02.png" loading="eager" decoding="async" alt="ETS Shot"><div class="gallery-overlay"><span class="gallery-tag">ETS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="ats"><img src="images/ats-02.webp" loading="eager" decoding="async" alt="ATS Shot"><div class="gallery-overlay"><span class="gallery-tag">ATS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="ats"><img src="images/ats-03.jpeg" loading="eager" decoding="async" alt="ATS Shot"><div class="gallery-overlay"><span class="gallery-tag">ATS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="ets"><img src="images/ets-03.jpeg" loading="eager" decoding="async" alt="ETS Shot"><div class="gallery-overlay"><span class="gallery-tag">ETS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+
+        <!-- Sonraki görseller: lazy + async decode -->
+        <div class="gallery-card" data-category="ats"><img src="images/ats-04.webp" loading="lazy" decoding="async" alt="ATS Shot"><div class="gallery-overlay"><span class="gallery-tag">ATS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="ats"><img src="images/ats-05.jpeg" loading="lazy" decoding="async" alt="ATS Shot"><div class="gallery-overlay"><span class="gallery-tag">ATS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="other"><img src="images/other-01.webp" loading="lazy" decoding="async" alt="Other Game Shot"><div class="gallery-overlay"><span class="gallery-tag">Other</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="irl"><img src="images/irl-01.webp" loading="lazy" decoding="async" alt="IRL Shot"><div class="gallery-overlay"><span class="gallery-tag">IRL</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="irl"><img src="images/irl-07.webp" loading="lazy" decoding="async" alt="IRL Shot"><div class="gallery-overlay"><span class="gallery-tag">IRL</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="ats"><img src="images/ats-06.webp" loading="lazy" decoding="async" alt="ATS Shot"><div class="gallery-overlay"><span class="gallery-tag">ATS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="irl"><img src="images/irl-05.webp" loading="lazy" decoding="async" alt="IRL Shot"><div class="gallery-overlay"><span class="gallery-tag">IRL</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="ets"><img src="images/ets-05.png" loading="lazy" decoding="async" alt="ETS Shot"><div class="gallery-overlay"><span class="gallery-tag">ETS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="irl"><img src="images/irl-04.webp" loading="lazy" decoding="async" alt="IRL Shot"><div class="gallery-overlay"><span class="gallery-tag">IRL</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="irl"><img src="images/irl-06.webp" loading="lazy" decoding="async" alt="IRL Shot"><div class="gallery-overlay"><span class="gallery-tag">IRL</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="irl"><img src="images/irl-02.webp" loading="lazy" decoding="async" alt="IRL Shot"><div class="gallery-overlay"><span class="gallery-tag">IRL</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="ets"><img src="images/ets-06.png" loading="lazy" decoding="async" alt="ETS Shot"><div class="gallery-overlay"><span class="gallery-tag">ETS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="ets"><img src="images/ets-07.png" loading="lazy" decoding="async" alt="ETS Shot"><div class="gallery-overlay"><span class="gallery-tag">ETS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="irl"><img src="images/irl-03.webp" loading="lazy" decoding="async" alt="IRL Shot"><div class="gallery-overlay"><span class="gallery-tag">IRL</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="ets"><img src="images/ets-08.webp" loading="lazy" decoding="async" alt="ETS Shot"><div class="gallery-overlay"><span class="gallery-tag">ETS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="ets"><img src="images/ets-09.png" loading="lazy" decoding="async" alt="ETS Shot"><div class="gallery-overlay"><span class="gallery-tag">ETS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="ets"><img src="images/ets-10.webp" loading="lazy" decoding="async" alt="ETS Shot"><div class="gallery-overlay"><span class="gallery-tag">ETS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="ets"><img src="images/ets-11.png" loading="lazy" decoding="async" alt="ETS Shot"><div class="gallery-overlay"><span class="gallery-tag">ETS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="ets"><img src="images/ets-12.png" loading="lazy" decoding="async" alt="ETS Shot"><div class="gallery-overlay"><span class="gallery-tag">ETS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="ets"><img src="images/ets-13.png" loading="lazy" decoding="async" alt="ETS Shot"><div class="gallery-overlay"><span class="gallery-tag">ETS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="ets"><img src="images/ets-14.png" loading="lazy" decoding="async" alt="ETS Shot"><div class="gallery-overlay"><span class="gallery-tag">ETS</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+        <div class="gallery-card" data-category="other"><img src="images/other-02.jpeg" loading="lazy" decoding="async" alt="Other Game Shot"><div class="gallery-overlay"><span class="gallery-tag">Other</span><span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span></div></div>
+      </div>
+      <div class="center-action">
+        <button id="loadMoreBtn" class="btn-secondary">Show More Photos</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 <strong>IceSeal | Gallery</strong>. All rights reserved.</div>
+      <div><a href="index.html">Back to Home</a></div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <img src="" alt="Preview" id="lightboxImg">
+  </div>
+
+  <script>
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const cards = Array.from(document.querySelectorAll(".gallery-card"));
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+    const STEP = 12;
+    let visibleLimit = STEP;
+    let currentFilter = "all";
+
+    function renderGallery() {
+      const matching = cards.filter(
+        card => currentFilter === "all" || card.dataset.category === currentFilter
+      );
+
+      cards.forEach(card => card.classList.add("hidden"));
+
+      matching.slice(0, visibleLimit).forEach(card => {
+        card.classList.remove("hidden");
+      });
+
+      if (loadMoreBtn) {
+        loadMoreBtn.style.display = visibleLimit < matching.length ? "inline-flex" : "none";
+      }
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        visibleLimit = STEP;
+        renderGallery();
+      });
+    });
+
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener("click", () => {
+        visibleLimit += STEP;
+        renderGallery();
+      });
+    }
+
+    renderGallery();
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    cards.forEach(card => {
+      card.addEventListener("click", () => {
+        lightboxImg.src = card.querySelector("img").src;
+        lightbox.classList.add("open");
+      });
+    });
+
+    lightboxClose.addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", e => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") lightbox.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

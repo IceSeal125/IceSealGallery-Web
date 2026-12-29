@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IceSeal | Gallery</title>
+  <meta name="description" content="Welcome to IceSeal Gallery. TruckersMP, ETS, ATS and real-life photography & edits.">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="icon" href="images/logo.webp">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo.webp" alt="IceSeal Logo">
+        <div>IceSeal <span>| Gallery</span></div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul>
+
+      <a href="https://www.instagram.com/icesealgallery/" target="_blank" class="nav-cta">
+        <i class="fab fa-instagram"></i> Contact
+      </a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <i class="fa-solid fa-camera"></i> GAMES & IRL
+      </div>
+      <h1>Hello!<br></h1>
+      <p>
+        Welcome to my gallery. Explore the photos I take and edit across ETS, ATS, Other Games and Real Life. 
+        Reach out if you'd like original high-resolution shots or collaborations.
+      </p>
+      <div class="hero-actions">
+        <a href="gallery.html" class="btn-primary">Explore Full Gallery</a>
+        <a href="https://www.instagram.com/icesealgallery/" target="_blank" class="btn-secondary">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Featured Shots</h2>
+          <p>Filter by category and click any photo to view full size.</p>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="ets">ETS</button>
+          <button class="filter-btn" data-filter="ats">ATS</button>
+          <button class="filter-btn" data-filter="other">Other Games</button>
+          <button class="filter-btn" data-filter="real">Real Life</button>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-card" data-category="ets">
+          <img src="images/ets-01.jpeg" loading="lazy" alt="ETS Shot">
+          <div class="gallery-overlay">
+            <span class="gallery-tag">ETS</span>
+            <span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="ats">
+          <img src="images/ats-01.jpeg" loading="lazy" alt="ATS Shot">
+          <div class="gallery-overlay">
+            <span class="gallery-tag">ATS</span>
+            <span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="ets">
+          <img src="images/ets-02.png" loading="lazy" alt="ETS Shot">
+          <div class="gallery-overlay">
+            <span class="gallery-tag">ETS</span>
+            <span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="ats">
+          <img src="images/ats-02.webp" loading="lazy" alt="ATS Shot">
+          <div class="gallery-overlay">
+            <span class="gallery-tag">ATS</span>
+            <span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="ats">
+          <img src="images/ats-03.jpeg" loading="lazy" alt="ATS Shot">
+          <div class="gallery-overlay">
+            <span class="gallery-tag">ATS</span>
+            <span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="ets">
+          <img src="images/ets-03.jpeg" loading="lazy" alt="ETS Shot">
+          <div class="gallery-overlay">
+            <span class="gallery-tag">ETS</span>
+            <span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="real">
+          <img src="images/irl-07.webp" loading="lazy" alt="Real Life Shot">
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Real Life</span>
+            <span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="other">
+          <img src="images/other-01.webp" loading="lazy" alt="Other Games Shot">
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Other</span>
+            <span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span>
+          </div>
+        </div>
+
+        <div class="gallery-card" data-category="real">
+          <img src="images/irl-05.webp" loading="lazy" alt="Real Life Shot">
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Real Life</span>
+            <span class="gallery-zoom"><i class="fa-solid fa-expand"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="center-action">
+        <a href="gallery.html" class="btn-secondary">View All Photos <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container info-grid">
+      <div class="panel-card">
+        <div class="partner-row">
+          <img src="images/mariam.png" loading="lazy" alt="Mariam VTC">
+          <div>
+            <h3>Mariam VTC</h3>
+            <p>Official Community Partner</p>
+          </div>
+        </div>
+        <div class="social-pills">
+          <a href="https://discord.com/invite/fEdfXyexR5" target="_blank" class="social-pill"><i class="fab fa-discord"></i> Discord</a>
+          <a href="https://www.instagram.com/mariamvtc/" target="_blank" class="social-pill"><i class="fab fa-instagram"></i> Instagram</a>
+          <a href="https://truckersmp.com/vtc/65204-mariam" target="_blank" class="social-pill"><i class="fa-solid fa-truck"></i> TruckersMP</a>
+          <a href="https://mariamvtc.netlify.app/" target="_blank" class="social-pill"><i class="fa-solid fa-globe"></i> Website</a>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div>
+          <h3>Follow & Connect</h3>
+          <p>Stay updated with my latest photos and updates.</p>
+        </div>
+        <div class="social-pills">
+          <a href="https://www.instagram.com/icesealgallery/" target="_blank" class="social-pill"><i class="fab fa-instagram"></i> @icesealgallery</a>
+          <a href="https://truckersmp.com/user/5164656" target="_blank" class="social-pill"><i class="fa-solid fa-truck"></i> TruckersMP</a>
+          <a href="https://discord.com/users/704055251782729821" target="_blank" class="social-pill"><i class="fab fa-discord"></i> Discord</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 <strong>IceSeal | Gallery</strong>. All rights reserved.</div>
+      <div>Created by <a href="https://www.instagram.com/icesealgallery/" target="_blank" style="color: var(--text-primary);"><b>IceSeal</b></a></div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <img src="" alt="Preview" id="lightboxImg">
+  </div>
+
+  <script>
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".gallery-card");
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+
+        cards.forEach(card => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    cards.forEach(card => {
+      card.addEventListener("click", () => {
+        lightboxImg.src = card.querySelector("img").src;
+        lightbox.classList.add("open");
+      });
+    });
+
+    lightboxClose.addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", e => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") lightbox.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
