@@ -18,12 +18,15 @@
 </head>
 <body>
 
-  <!-- <body> açılışının hemen altına -->
-<div id="installBanner" class="install-banner" role="region" aria-label="Uygulama yükleme">
-  <span>IceSeal | Gallery'yi ana ekrana ekle</span>
-  <div class="install-banner__actions">
-    <button id="installBtn" class="install-banner__btn" type="button">Yükle</button>
-    <button id="dismissInstallBtn" class="install-banner__close" type="button">Kapat</button>
+<div id="pwaCard" class="pwa-card" role="dialog" aria-label="Uygulamayı yükle">
+  <img src="icons/icon-192.png" alt="IceSeal" class="pwa-card__icon" />
+  <div class="pwa-card__content">
+    <p class="pwa-card__title">IceSeal | Gallery</p>
+    <p id="pwaSubtitle" class="pwa-card__subtitle">Uygulama gibi tam ekran aç</p>
+  </div>
+  <div class="pwa-card__actions">
+    <button id="pwaInstallBtn" class="pwa-card__btn" type="button">Yükle</button>
+    <button id="pwaCloseBtn" class="pwa-card__close" type="button" aria-label="Kapat">×</button>
   </div>
 </div>
 
@@ -247,7 +250,6 @@
     });
   }
 </script>
-<!-- </body> öncesine -->
 <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
@@ -256,37 +258,50 @@
   }
 
   let deferredPrompt = null;
-  const banner = document.getElementById("installBanner");
-  const installBtn = document.getElementById("installBtn");
-  const dismissBtn = document.getElementById("dismissInstallBtn");
+  const pwaCard = document.getElementById("pwaCard");
+  const pwaInstallBtn = document.getElementById("pwaInstallBtn");
+  const pwaCloseBtn = document.getElementById("pwaCloseBtn");
+  const pwaSubtitle = document.getElementById("pwaSubtitle");
 
   const isStandalone =
     window.matchMedia("(display-mode: standalone)").matches ||
     window.navigator.standalone === true;
 
+  const isDismissed = sessionStorage.getItem("pwaDismissed") === "1";
+
+  // Android / Masaüstü Chrome
   window.addEventListener("beforeinstallprompt", (e) => {
-    if (isStandalone || sessionStorage.getItem("pwaDismissed") === "1") return;
+    if (isStandalone || isDismissed) return;
     e.preventDefault();
     deferredPrompt = e;
-    banner?.classList.add("is-visible");
+    setTimeout(() => pwaCard?.classList.add("is-visible"), 1200);
   });
 
-  installBtn?.addEventListener("click", async () => {
+  pwaInstallBtn?.addEventListener("click", async () => {
     if (!deferredPrompt) return;
     deferredPrompt.prompt();
     await deferredPrompt.userChoice;
     deferredPrompt = null;
-    banner?.classList.remove("is-visible");
+    pwaCard?.classList.remove("is-visible");
   });
 
-  dismissBtn?.addEventListener("click", () => {
+  pwaCloseBtn?.addEventListener("click", () => {
     sessionStorage.setItem("pwaDismissed", "1");
-    banner?.classList.remove("is-visible");
+    pwaCard?.classList.remove("is-visible");
   });
 
   window.addEventListener("appinstalled", () => {
-    banner?.classList.remove("is-visible");
+    pwaCard?.classList.remove("is-visible");
   });
+
+  // iOS Safari (beforeinstallprompt desteklemez)
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const isSafari = /Safari/i.test(navigator.userAgent) && !/CriOS|FxiOS/i.test(navigator.userAgent);
+  if (isIOS && isSafari && !isStandalone && !isDismissed) {
+    pwaSubtitle.textContent = "Paylaş simgesi > Ana Ekrana Ekle";
+    pwaInstallBtn.style.display = "none";
+    setTimeout(() => pwaCard?.classList.add("is-visible"), 1500);
+  }
 </script>
 </body>
 </html>
