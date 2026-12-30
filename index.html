@@ -18,6 +18,15 @@
 </head>
 <body>
 
+  <!-- <body> açılışının hemen altına -->
+<div id="installBanner" class="install-banner" role="region" aria-label="Uygulama yükleme">
+  <span>IceSeal | Gallery'yi ana ekrana ekle</span>
+  <div class="install-banner__actions">
+    <button id="installBtn" class="install-banner__btn" type="button">Yükle</button>
+    <button id="dismissInstallBtn" class="install-banner__close" type="button">Kapat</button>
+  </div>
+</div>
+
   <header class="site-header">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
@@ -237,6 +246,47 @@
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     });
   }
+</script>
+<!-- </body> öncesine -->
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+  }
+
+  let deferredPrompt = null;
+  const banner = document.getElementById("installBanner");
+  const installBtn = document.getElementById("installBtn");
+  const dismissBtn = document.getElementById("dismissInstallBtn");
+
+  const isStandalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    if (isStandalone || sessionStorage.getItem("pwaDismissed") === "1") return;
+    e.preventDefault();
+    deferredPrompt = e;
+    banner?.classList.add("is-visible");
+  });
+
+  installBtn?.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    banner?.classList.remove("is-visible");
+  });
+
+  dismissBtn?.addEventListener("click", () => {
+    sessionStorage.setItem("pwaDismissed", "1");
+    banner?.classList.remove("is-visible");
+  });
+
+  window.addEventListener("appinstalled", () => {
+    banner?.classList.remove("is-visible");
+  });
 </script>
 </body>
 </html>
