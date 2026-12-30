@@ -645,3 +645,48 @@ img {
     grid-template-columns: 1fr !important;
   }
 }
+
+.install-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #14181f;
+  color: #f3f5f8;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 14px;
+}
+
+.install-banner.is-visible {
+  display: flex;
+}
+
+.install-banner__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.install-banner__btn {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0d0f12;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.install-banner__close {
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+}
